@@ -1,13 +1,15 @@
 /**
  * Automated OBD-II fault-code importer.
  *
- * Pulls the public code libraries from GitHub, merges them, and upserts every
+ * Reads the bundled library by default (--refresh pulls GitHub), and upserts every
  * row into public.obd_fault_codes (code = primary key, so re-running updates
  * existing rows instead of duplicating them).
  *
  * Usage:  node scripts/import-obd-codes.mjs
  * Needs:  SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY in the environment.
  */
+
+import { applyObdCodeCorrections } from "./obd-code-corrections.mjs";
 
 const SOURCES = [
   {
@@ -119,10 +121,10 @@ const LOCAL_FILE = new URL("../data/obd-codes.json", import.meta.url);
 // Use the bundled standard file; pass --refresh to pull GitHub again and rewrite it.
 let rows;
 if (!process.argv.includes("--refresh") && existsSync(LOCAL_FILE)) {
-  rows = JSON.parse(readFileSync(LOCAL_FILE, "utf8"));
+  rows = applyObdCodeCorrections(JSON.parse(readFileSync(LOCAL_FILE, "utf8")));
   console.log(`Loaded ${rows.length} codes from data/obd-codes.json`);
 } else {
-  rows = await collect();
+  rows = applyObdCodeCorrections(await collect());
   mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
   writeFileSync(LOCAL_FILE, JSON.stringify(rows));
   console.log(`Wrote data/obd-codes.json`);
