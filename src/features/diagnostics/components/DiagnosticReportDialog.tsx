@@ -14,6 +14,7 @@ import {
   DIAGNOSTIC_STATUS_LABELS,
 } from "../lib/analytics";
 import type { DiagnosticIssue, DiagnosticTestResult } from "../services/diagnostics.service";
+import { GoogleFaultSearchLink } from "@/features/reports/components/GoogleFaultSearchLink";
 
 const printCss =
   "@media print { body * { visibility: hidden !important; } #diagnostic-comprehensive-report, #diagnostic-comprehensive-report * { visibility: visible !important; } #diagnostic-comprehensive-report { position: absolute; inset: 0; width: 100%; padding: 18mm; background: white; color: black; } .diagnostic-print-hide { display: none !important; } .diagnostic-report-section { break-inside: avoid; } }";
@@ -128,6 +129,10 @@ export function DiagnosticReportDialog({
             </div>
             <ReportText label="الأعراض" value={issue.symptoms} />
             <ReportText label="ظروف ظهور المشكلة" value={issue.operating_conditions} />
+            <div className="mt-3 flex flex-wrap gap-2 diagnostic-print-hide">
+              {issue.obd_codes.map(code => <GoogleFaultSearchLink key={code} vehicle={vehicle} codes={[code]} />)}
+              {issue.part && <GoogleFaultSearchLink vehicle={vehicle} codes={issue.obd_codes} part={{ name: issue.part.name_ar, partNumber: issue.part.part_number }} />}
+            </div>
 
             {issue.obd_codes.length ? (
               <div className="mt-4">

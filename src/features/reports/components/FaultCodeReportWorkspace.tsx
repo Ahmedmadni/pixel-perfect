@@ -15,6 +15,7 @@ import { attachParts } from "../lib/code-part-recommendations";
 import { technicalPartsByCode } from "../lib/technical-code-parts";
 import { TechnicalCodeDetails } from "./TechnicalCodeDetails";
 import { analyzeVehicleFaults, type FaultAnalysis } from "../lib/fault-analysis.functions";
+import { GoogleFaultSearchLink } from "./GoogleFaultSearchLink";
 
 const RISK: Record<FaultAnalysis["overall_risk"], string> = { low: "منخفض", medium: "متوسط", high: "مرتفع", critical: "حرج" };
 const LIKE = { high: "مرجح", medium: "محتمل", low: "ضعيف" } as const;
@@ -70,14 +71,14 @@ export function FaultCodeReportWorkspace({ vehicleId }: { vehicleId?: string | u
         <table className="w-full text-sm">
           <thead className="bg-muted text-right"><tr><th className="p-2">الكود</th><th className="p-2">الوصف</th><th className="p-2">الفئة</th><th className="p-2">التكرار</th><th className="p-2">الحالة</th><th className="p-2">أول/آخر ظهور</th><th className="p-2">الأسباب الفنية وفحوص التحقق</th><th className="p-2">قطع الغيار المناسبة</th></tr></thead>
           <tbody>{rows.map(r => <tr key={r.code} className="border-t border-border align-top">
-            <td className="p-2 font-mono font-semibold" dir="ltr">{r.code}</td>
+            <td className="min-w-40 p-2"><span className="font-mono font-semibold" dir="ltr">{r.code}</span><div className="mt-2"><GoogleFaultSearchLink vehicle={vehicle} codes={[r.code]} /></div></td>
             <td className="p-2" dir="ltr">{r.description ?? "غير موجود في المكتبة"}<div className="mt-1 text-xs text-ink-soft" dir="rtl">{r.issueTitles.join("، ")}</div></td>
             <td className="p-2">{OBD_CATEGORY_LABELS[r.category as ObdCategory] ?? r.category}</td>
             <td className="p-2">{r.occurrences}</td>
             <td className="p-2">{r.activeOccurrences > 0 ? <span className="text-accent">نشط ({r.activeOccurrences})</span> : "محلول"}</td>
             <td className="p-2 whitespace-nowrap">{formatDate(r.firstSeen)}<br />{formatDate(r.lastSeen)}</td>
-            <td className="p-2"><TechnicalCodeDetails code={r.code} vehicleId={vehicle.id} parts={technicalParts} /></td>
-            <td className="p-2"><CodePartsCell code={r.code} links={(links.data ?? []).filter(l => l.code === r.code)} parts={vehicleParts} /></td>
+            <td className="p-2"><TechnicalCodeDetails code={r.code} vehicleId={vehicle.id} vehicle={vehicle} parts={technicalParts} /></td>
+            <td className="p-2"><CodePartsCell code={r.code} vehicle={vehicle} links={(links.data ?? []).filter(l => l.code === r.code)} parts={vehicleParts} /></td>
           </tr>)}</tbody>
         </table>
       </div>}
@@ -98,6 +99,9 @@ export function FaultCodeReportWorkspace({ vehicleId }: { vehicleId?: string | u
         {withParts && withParts.recommendations.length > 0 && <div><h4 className="mb-2 font-semibold">التوصيات</h4><p className="mb-3 text-xs text-ink-soft">القطع مرشحة حسب توافق السيارة المسجل لديك، وليست أمر شراء؛ تُراجع مواصفات المحرك ورقم القطعة بعد تأكيد العطل بالفحص.</p><ol className="space-y-2">{withParts.recommendations.map((r, i) => <li key={i}><strong>{r.action}</strong> ({PRIO[r.priority] ?? r.priority})<p className="text-ink-soft">{r.details}</p>{r.parts.length > 0 && <p className="mt-1 text-brand-deep">قطع مقترحة من قاعدتك: {r.parts.map(p => p.name + (p.partNumber ? ` (${p.partNumber})` : "")).join("، ")}</p>}</li>)}</ol></div>}
         {withParts && withParts.leftovers.length > 0 && <div><h4 className="mb-2 font-semibold">قطع غيار مرتبطة بالأكواد النشطة</h4><ul className="space-y-1">{withParts.leftovers.map(l => <li key={l.part.id}>• {l.part.name} <span className="font-mono text-xs" dir="ltr">{l.code}</span></li>)}</ul></div>}
         <p className="text-xs text-ink-soft">{analysis.disclaimer}</p>
+        {withParts && withParts.recommendations.some(r => r.parts.length > 0) && <div className="space-y-3 print:hidden"><h4 className="font-semibold">بحث جوجل عن القطع المقترحة</h4>
+          {withParts.recommendations.filter(r => r.parts.length > 0).map((r, i) => <div key={i}><p className="mb-2">{r.action}</p><div className="flex flex-wrap gap-2">{r.parts.map(part => <GoogleFaultSearchLink key={part.id} vehicle={vehicle} codes={r.related_codes ?? []} part={part} />)}</div></div>)}
+        </div>}
       </div>}
     </section>
   </div>;

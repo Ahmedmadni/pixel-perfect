@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add vehicle-specific Google searches for faults, reviewed candidate parts and AI-linked catalog parts; 9 tests passed, populated account report and diagnostics links verified, Google opened with the selected car/code and no runtime errors.
 - [x] Correct standard P0300 in Cloud and the bundled importer (including refresh protection); 13 tests passed and the populated account report plus a fresh AI analysis verified without runtime errors.
 - [x] Enrich fault reports with sourced generic causes for P0171, P0300–P0308, P0135, P0420 and P0128, vehicle-scoped catalog suggestions, and shared AI context (10 tests; populated account report and AI analysis verified on desktop/mobile). Unsupported codes explicitly require a manufacturer reference.
 - [x] Service layer + DATA_PROVIDER_NOT_CONNECTED
