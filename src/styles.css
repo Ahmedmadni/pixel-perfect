@@ -150,3 +150,24 @@
     font-family: var(--font-sans);
   }
 }
+
+/* Shared action targets; logical dimensions preserve both RTL and LTR layouts.
+ * Compact selection controls keep their existing visual design. */
+:is(button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]), a[href]) {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+/* Plain text action links also need a measurable touch area. Keep existing
+ * block, grid and flex layouts (including vehicle cards) unchanged. */
+a[href]:not([class*="flex"]):not([class*="grid"]):not([class*="block"]):not([class*="hidden"]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+html :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-width: 3px;
+  outline-style: solid;
+  outline-color: var(--brand-deep);
+  outline-offset: 3px;
+}
