@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useObdCodeSearch } from "../hooks/useObdCodes";
@@ -51,9 +51,32 @@ export function ObdCodesWorkspace() {
           </p>
           <div className="relative mt-3">
             <Search className="absolute right-3 top-3.5 size-4 text-ink-soft" />
-            <input className={input + " pr-9"} value={term} onChange={e => setTerm(e.target.value)} placeholder="ابحث بالكود أو الوصف، مثل P0171" />
+            <input
+              className={input + " pr-9 pl-11"}
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+              placeholder="ابحث بالكود أو الوصف، مثل P0171"
+            />
+            {term ? (
+              <button
+                type="button"
+                aria-label="مسح البحث"
+                onClick={() => setTerm("")}
+                className="absolute left-1 top-0.5 flex size-11 items-center justify-center rounded-lg text-ink-soft hover:text-brand"
+              >
+                <X className="size-4" />
+              </button>
+            ) : null}
           </div>
           {search.isFetching ? <Loader2 className="mt-3 size-4 animate-spin" /> : null}
+          {term.trim().length >= 2 &&
+          !search.isFetching &&
+          !search.isError &&
+          search.data?.length === 0 ? (
+            <p role="status" className="mt-3 text-sm text-ink-soft">
+              لا توجد نتائج مطابقة لبحثك. جرّب كوداً أو وصفاً آخر.
+            </p>
+          ) : null}
           <ul className="mt-3 divide-y divide-border">
             {(search.data ?? []).map(r => (
               <li key={r.code} className="flex items-center gap-3 py-2 text-sm">
