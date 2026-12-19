@@ -82,7 +82,7 @@ function VehicleDetailPage() {
                 <Star className="size-4" /> <span className="hidden sm:inline">اجعلها السيارة النشطة</span>
               </button>
             ) : null}
-            <Link to="/vehicles/$vehicleId/edit" params={{ vehicleId }} className={secondaryBtn}>
+            <Link to="/vehicles/$vehicleId/edit" params={{ vehicleId }} className={secondaryBtn} aria-label="تعديل السيارة">
               <Pencil className="size-4" /> <span className="hidden sm:inline">تعديل</span>
             </Link>
             <ConfirmDialog
