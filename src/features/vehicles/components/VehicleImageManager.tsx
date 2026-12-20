@@ -29,7 +29,15 @@ export function VehicleImageManager({ vehicle }: { vehicle: Vehicle }) {
     <div className="overflow-hidden rounded-2xl bg-panel ring-1 ring-border">
       <div className="relative grid aspect-[16/7] place-items-center bg-secondary/50">
         {vehicle.image_url && url.data ? (
-          <img src={url.data} alt={vehicle.name} className="h-full w-full object-cover" />
+          <img
+            src={url.data}
+            alt={vehicle.name}
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={560}
+            className="h-full w-full object-cover"
+          />
         ) : (
           <Car className="size-12 text-ink-soft" />
         )}
