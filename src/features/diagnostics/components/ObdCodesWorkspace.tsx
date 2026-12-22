@@ -52,6 +52,7 @@ export function ObdCodesWorkspace() {
           <div className="relative mt-3">
             <Search className="absolute right-3 top-3.5 size-4 text-ink-soft" />
             <input
+              aria-label="البحث في أكواد OBD-II"
               className={input + " pr-9 pl-11"}
               value={term}
               onChange={(e) => setTerm(e.target.value)}
