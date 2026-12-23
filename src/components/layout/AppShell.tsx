@@ -54,7 +54,7 @@ export function AppShell({
   const [moreOpen, setMoreOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -top-24 -right-24 h-[420px] w-[420px] rounded-full bg-brand/15 blur-3xl" />
         <div className="absolute top-1/3 -left-32 h-[380px] w-[380px] rounded-full bg-accent/10 blur-3xl" />
