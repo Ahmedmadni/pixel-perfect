@@ -23,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/")({
       { property: "og:title", content: "لوحة المتابعة · كمتر" },
       { property: "og:description", content: "متابعة حالة سيارتك وعدادها وصيانتها من مكان واحد." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "ar_AR" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://frame-capture-sparkle.lovable.app/" },
     ],
