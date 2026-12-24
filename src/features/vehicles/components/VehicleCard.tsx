@@ -12,11 +12,11 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
       className="group block rounded-2xl bg-panel p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-xl bg-brand/10 text-brand-deep">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-deep">
             <Car className="size-5" />
           </div>
-          <div>
+          <div className="min-w-0 break-words">
             <p className="font-semibold">{vehicle.name}</p>
             <p className="text-xs text-ink-soft" dir="auto">{vehicleTitle(vehicle)}</p>
           </div>
