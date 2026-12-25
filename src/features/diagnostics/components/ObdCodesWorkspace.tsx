@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { QueryErrorState } from "@/components/common/states";
 import { useObdCodeSearch } from "../hooks/useObdCodes";
 import {
   categoryLabel, countStandardCodes, CUSTOM_CODE_PATTERN, deleteUserObdCode, listUserObdCodes,
@@ -70,6 +71,11 @@ export function ObdCodesWorkspace() {
             ) : null}
           </div>
           {search.isFetching ? <Loader2 className="mt-3 size-4 animate-spin" /> : null}
+          {search.isError ? (
+            <div className="mt-3">
+              <QueryErrorState error={search.error} onRetry={() => search.refetch()} />
+            </div>
+          ) : null}
           {term.trim().length >= 2 &&
           !search.isFetching &&
           !search.isError &&
