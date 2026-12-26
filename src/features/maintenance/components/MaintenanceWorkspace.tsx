@@ -152,7 +152,7 @@ export function MaintenanceWorkspace({ vehicleId }: { vehicleId?: string }) {
             <h2 className="text-base font-semibold">جدول الصيانة</h2>
             <p className="mt-1 text-xs text-ink-soft">الاستحقاق يحسب بالكيلومترات أو التاريخ، أيهما يأتي أولًا.</p>
           </div>
-          <span className="text-xs text-ink-soft">{rows.length} بند</span>
+          <span role="status" className="text-xs text-ink-soft">{rows.length} بند</span>
         </div>
         {rows.length ? (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
