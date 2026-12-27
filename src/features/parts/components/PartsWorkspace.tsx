@@ -77,7 +77,7 @@ export function PartsWorkspace({vehicleId}:{vehicleId?:string}){
 
     <div className="rounded-2xl bg-panel p-4 ring-1 ring-border">
       <div className="flex flex-col gap-2 xl:flex-row">
-        <label className="relative min-w-0 flex-1"><Search className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-soft"/><input className="w-full rounded-xl border border-border bg-background py-2.5 pr-9 pl-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="ابحث باسم القطعة أو رقمها أو الشركة..." value={query} onChange={e=>setQuery(e.target.value)}/></label>
+        <label className="relative min-w-0 flex-1"><Search className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-soft"/><input aria-label="البحث في قطع الغيار" className="w-full rounded-xl border border-border bg-background py-2.5 pr-9 pl-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="ابحث باسم القطعة أو رقمها أو الشركة..." value={query} onChange={e=>setQuery(e.target.value)}/></label>
         {!vehicleId?<select className="rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={vehicleFilter} onChange={e=>setVehicleFilter(e.target.value)}><option value="all">كل السيارات</option>{(vehiclesQ.data??[]).map(v=><option key={v.id} value={v.id}>{v.name}</option>)}</select>:null}
         <select className="rounded-xl border border-border bg-background px-3 py-2.5 text-sm" value={status} onChange={e=>setStatus(e.target.value as "all"|PartStatus)}>
           <option value="all">كل الحالات</option>{(Object.keys(PART_STATUS_LABELS) as PartStatus[]).map(s=><option key={s} value={s}>{PART_STATUS_LABELS[s]}</option>)}
