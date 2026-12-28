@@ -83,10 +83,31 @@ describe("reports analytics", () => {
     expect(value).toBe(115);
   });
 
-  it("exports csv safely", () => {
+  it("escapes CSV delimiters in ordinary Arabic text", () => {
     const csv = expensesToCsv([
       { ...rows[0]!, description: 'قال "اختبار"' },
     ]);
     expect(csv).toContain('"قال ""اختبار"""');
+  });
+  it("exports user-entered formula-looking text as literal fields without changing numbers", () => {
+    const csv = expensesToCsv([
+      {
+        ...rows[0]!,
+        vehicle: { name: "=synthetic label" },
+        category: { code: "manual", name_ar: "@تصنيف" },
+        vendor_name: "  +مرجع",
+        description: "-وصف",
+        amount: 200,
+        odometer: 1234,
+      },
+      { ...rows[0]!, vendor_name: "\tبيان", description: "＝نص اختبار" },
+    ]);
+    expect(csv).toContain('"\'=synthetic label"');
+    expect(csv).toContain('"\'@تصنيف"');
+    expect(csv).toContain('"\'  +مرجع"');
+    expect(csv).toContain('"\'-وصف"');
+    expect(csv).toContain('"\'\tبيان"');
+    expect(csv).toContain('"\'＝نص اختبار"');
+    expect(csv).toContain('"200.00","1234"');
   });
 });

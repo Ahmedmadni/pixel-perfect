@@ -161,18 +161,27 @@ export function costPer1000Km(
   return (lifetimeOperatingCost(expenses, vehicle.id) / distance) * 1000;
 }
 
+/**
+ * Preserve user-entered text as text when the CSV is opened in a spreadsheet.
+ * CSV delimiters/quotes alone do not imply literal cell interpretation.
+ */
+function spreadsheetLiteral(value: string): string {
+  const dangerousPrefix = /^[\s\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/u;
+  return dangerousPrefix.test(value) || /^[\t\r\n]/u.test(value) ? "'" + value : value;
+}
+
 export function expensesToCsv(expenses: Expense[]): string {
   const rows = [
     ["date", "vehicle", "category", "source", "amount_sar", "odometer", "vendor", "description"],
     ...expenses.map((expense) => [
-      expense.expense_date,
-      expense.vehicle?.name ?? "",
-      expense.category?.name_ar ?? "",
-      expense.source,
+      spreadsheetLiteral(expense.expense_date),
+      spreadsheetLiteral(expense.vehicle?.name ?? ""),
+      spreadsheetLiteral(expense.category?.name_ar ?? ""),
+      spreadsheetLiteral(expense.source),
       expense.amount.toFixed(2),
       expense.odometer?.toString() ?? "",
-      expense.vendor_name ?? "",
-      expense.description ?? "",
+      spreadsheetLiteral(expense.vendor_name ?? ""),
+      spreadsheetLiteral(expense.description ?? ""),
     ]),
   ];
 
