@@ -57,7 +57,7 @@ export function DocumentsWorkspace({ vehicleId }: { vehicleId: string }) {
             return (
               <article key={doc.id} className="rounded-2xl bg-panel p-4 ring-1 ring-border">
                 <div className="flex items-start justify-between gap-3">
-                  <div>
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold">{doc.title}</p>
                       {doc.expiry_date ? (
@@ -71,7 +71,7 @@ export function DocumentsWorkspace({ vehicleId }: { vehicleId: string }) {
                       {doc.reference_number ? " · " + doc.reference_number : ""}
                     </p>
                   </div>
-                  <FileText className="size-5 text-brand-deep" />
+                  <FileText className="size-5 shrink-0 text-brand-deep" />
                 </div>
 
                 <div className="mt-3 grid gap-1 text-xs text-ink-soft">
